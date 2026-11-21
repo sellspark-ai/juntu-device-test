@@ -1,1 +1,1 @@
-4b7b4f0b4e613a2f0ec9bf0190305587ff2a9244ae0077bcae22a963e35fc81e  juntu-debug.apk
+a4e8ee6957af2fdd2c572bbba0cdda4ddb21dc1a1f2e0fc237780b206bb5741a  juntu-debug.apk
