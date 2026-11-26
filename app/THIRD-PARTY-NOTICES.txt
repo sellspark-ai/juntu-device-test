@@ -2909,3 +2909,51 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+---------------------------------------------------------------------
+Sound effects (sfx/): Kenney, kenney.nl, CC0 1.0
+---------------------------------------------------------------------
+Kenney sound effects (FL1 J-MU-8)
+
+The app ships a curated set of sound effects from four of Kenney's audio packs, in public/sfx/<pack>/ (and so in
+sfx/<pack>/ next to the built app), each pack's License.txt verbatim beside its sounds. The files were converted from
+Ogg Vorbis to AAC (.m4a) by Juntu, for iPadOS 18.1 compatibility (see Format below); the sounds are otherwise as in
+the packs' zips. The effects picker ("Add music" > "Sound effects") lists them from src/sfx/kenney-catalog.json and
+shows "CC0, Kenney (kenney.nl)" on each row.
+
+  Author:     Kenney (www.kenney.nl)
+  License:    Creative Commons Zero, CC0 1.0 Universal (public domain dedication)
+              http://creativecommons.org/publicdomain/zero/1.0/
+              "free to use in personal, educational and commercial projects"; crediting Kenney is not mandatory, so
+              these effects never add a credit line to a Short or its YouTube description.
+  Fetched:    2026-11-18 (UTC), by scripts/fetch-kenney.mjs (User-Agent "Juntu/1.0"; nothing personal sent), the same
+              request the asset page's Download button makes: GET https://kenney.nl/download-link/<hex of
+              "assets/<slug>"> with Referer https://kenney.nl/assets/<slug>, then the signed zip URL it answers.
+  Check again: NODE_USE_ENV_PROXY=1 node scripts/fetch-kenney.mjs --check   (fetches each zip again, compares the
+              SHA-256 and size below, converts every effect again and compares each .m4a's SHA-256 with the one in
+              licenses/kenney-manifest.json and with the committed file; the manifest holds the same facts as JSON,
+              plus each source .ogg's SHA-256)
+
+  Pack               Page                                         Zip bytes  Zip SHA-256                                                       Shipped
+  Impact Sounds      https://kenney.nl/assets/impact-sounds          800,850  029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8  130 of 130 files,   745,002 bytes of .m4a
+  Interface Sounds   https://kenney.nl/assets/interface-sounds       834,536  f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232  100 of 100 files,   442,517 bytes of .m4a
+  UI Audio           https://kenney.nl/assets/ui-audio               411,949  946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6   23 of 52 files,    76,003 bytes of .m4a
+  Digital Audio      https://kenney.nl/assets/digital-audio          990,367  24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06   62 of 63 files,   675,210 bytes of .m4a
+
+  In all: 315 effects, 1,938,732 bytes of .m4a (2,597,683 bytes as .ogg in the zips; plus four License.txt files).
+
+What is left out, and why (budget: under 3 MB shipped): each pack's "Preview" file (one long demo of the whole pack);
+28 of UI Audio's 38 near-identical "switch" sounds (switch1 to switch10 are kept); the RPG Audio pack (doors, coins,
+cloth; about 1 MB), since the four above cover Shorts (hits, clicks, pops, whooshes, zaps) better.
+
+Format: converted from Ogg Vorbis to AAC (.m4a) by Juntu, for iPadOS 18.1 compatibility. The iPad decodes Ogg only
+from iPadOS 18.4: iPadOS 18.1 Safari decodes the Vorbis codec but not the Ogg container (caniuse ogg-vorbis, ios_saf
+18.1 "a #2"; Safari 18.4 release notes: "Added support for Ogg Opus and Ogg Vorbis" on iPadOS 18.4), so on 18.1 the
+.ogg files neither played in the picker nor decoded for the export. AAC in MP4 is decoded by Safari on every iPadOS
+and by Chromium and the Android System WebView.
+  Converted by: scripts/fetch-kenney.mjs at build time, with ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  Settings:     AAC-LC 96 kb/s, each file's own sample rate (44.1 kHz) and channels; no metadata; ffmpeg's bit-exact
+                flags, so the same ffmpeg gives the same bytes (the converted files are committed with their SHA-256
+                in licenses/kenney-manifest.json, and `--check` converts again and compares). The encoder's 1024
+                priming samples are skipped by the file's edit list: each effect starts on its first sample (checked
+                at conversion: the decoded .m4a lines up with the decoded .ogg within 0.1 ms).

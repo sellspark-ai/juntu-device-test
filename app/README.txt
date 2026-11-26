@@ -3,7 +3,18 @@ Juntu (slice 2: one Short end to end, with subtitles)
 index.html is the Juntu app as one page: its code, styles, fonts (also the 16 subtitle fonts, which the export burns
 into the video) and the export engine are inside the file. The only
 other files the page loads are its Home Screen icons and web manifest, which sit next to it:
-apple-touch-icon.png, favicon.ico, favicon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, manifest.webmanifest.
+apple-touch-icon.png, favicon.ico, favicon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, manifest.webmanifest, and the sound effects in the sfx folder (Kenney, kenney.nl, CC0 1.0; AAC .m4a converted from the
+packs' Ogg Vorbis, which iPadOS 18.1 cannot decode: each pack's License.txt is
+next to its sounds; the effects picker plays and adds them from there).
+sw.js is the service worker: it lets Chrome install Juntu as an app and lets the page open offline after one visit.
+After that first visit it keeps, in the browser's Cache Storage for this site (one cache per address path,
+juntu-shell-v1:/<path>/): this page, the icons and web manifest above, and every sound effect in the sfx folder
+(the list is sfx/files.json, written by the build; they are fetched in the background, so adding an effect works
+offline). Playing a preview of an effect in the effects picker needs the network; the licence and notice files are
+not kept. It asks the network first for the page, so a new version is used on the next start (the kept copy when the
+network fails, answers an error or takes over 4 s); any other file opened in this folder gets the network's answer as
+it is. It never handles requests to other servers (Google, YouTube, incompetech.com) and is not used inside the
+Android app.
 It contacts no other server, except Google when you connect YouTube or Google Drive (below). THIRD-PARTY-NOTICES.txt (the licences of the bundled libraries), this README and
 SHA256SUMS.txt are in the same folder; the page does not link to them.
 
